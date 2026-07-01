@@ -1,0 +1,106 @@
+:root {
+  --bg: #14171A;
+  --panel: #1D2126;
+  --key: #262B31;
+  --key-hover: #30363D;
+  --op: #E8622C;
+  --op-hover: #ff7a3d;
+  --text: #F4F1EA;
+  --muted: #8A9199;
+  --font: "IBM Plex Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  font-family: var(--font);
+}
+
+.calculator {
+  width: 320px;
+  background: var(--panel);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+.display {
+  padding: 28px 16px 18px;
+  text-align: right;
+  color: var(--text);
+}
+
+.display-expression {
+  min-height: 20px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.display-current {
+  font-size: 2.4rem;
+  font-weight: 500;
+  margin-top: 6px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.key {
+  border: none;
+  border-radius: 12px;
+  background: var(--key);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.15rem;
+  padding: 18px 0;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.08s ease;
+}
+
+.key:hover { background: var(--key-hover); }
+.key:active { transform: scale(0.96); }
+
+.key-fn { color: var(--muted); font-size: 0.95rem; }
+
+.key-op {
+  background: var(--op);
+  color: #1a1a1a;
+  font-weight: 600;
+}
+.key-op:hover { background: var(--op-hover); }
+
+.key-equals {
+  background: var(--op);
+  color: #1a1a1a;
+  font-weight: 600;
+}
+.key-equals:hover { background: var(--op-hover); }
+
+.key-wide {
+  grid-column: span 2;
+  text-align: left;
+  padding-left: 28px;
+}
+
+.key:focus-visible {
+  outline: 2px solid var(--op);
+  outline-offset: 2px;
+}
+
+@media (max-width: 360px) {
+  .calculator { width: 92vw; }
+}
